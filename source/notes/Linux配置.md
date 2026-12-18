@@ -4,6 +4,27 @@ type: notes
 cover: img/notes.webp
 ---
 
+## 防火墙禁止所有来自某个IPv4地址的请求
+
+使用`firewall-cmd`在默认ZONE添加一条富规则，并选择`drop`或`reject`动作。若需要配置其他ZONE的富规则，需要添加 `--zone=<ZONE_NAME>` 选项。
+
+```bash
+# Drop：彻底丢弃，不会返回任何响应
+firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=192.168.1.123 drop'
+
+# Reject：明确拒绝，并返回ICMP拒绝消息
+firewall-cmd --permanent --add-rich-rule='rule family=ipv4 source address=192.168.1.123 reject'
+
+# 重新加载防火墙以生效
+firewall-cmd --reload
+
+# 查看当前默认区域配置
+firewall-cmd --list-all
+
+```
+
+移除对应的富规则，只需要将选项`--add-rich-rule` 改为 `--remove-rich-rule`即可。
+
 ## 禁用笔记本合盖休眠
 
 1. 编辑 `/etc/systemd/logind.conf` 文件，如下：
