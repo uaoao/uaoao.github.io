@@ -6,7 +6,7 @@ cover: img/notes.webp
 
 ## 防火墙禁止所有来自某个IPv4地址的请求
 
-使用`firewall-cmd`在默认ZONE添加一条富规则，并选择`drop`或`reject`动作。若需要配置其他ZONE的富规则，需要添加 `--zone=<ZONE_NAME>` 选项。
+使用`firewall-cmd`在默认ZONE添加一条富规则，并选择`drop`或`reject`动作。若需要配置其他ZONE的富规则，需要添加 `--zone=<ZONE_NAME>` 选项。若想封禁特定网段，使用CIDR格式，如 `192.168.2.0/24`。
 
 ```bash
 # Drop：彻底丢弃，不会返回任何响应
